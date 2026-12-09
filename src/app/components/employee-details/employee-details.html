@@ -1,0 +1,146 @@
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-normal">Employee List</h2>
+        <button class="btn btn-primary" (click)="toggleAddForm()">
+            {{ showAddForm ? 'Cancel' : 'Add New Employee' }}
+        </button>
+    </div>
+    @if(alertMessage){
+    <div class="alert alert-{{ alertType }} alert-dismissible fade show" role="alert">
+        {{ alertMessage }}
+        <button type="button" class="btn-close" aria-label="Close" (click)="clearAlert()"></button>
+    </div>
+    }
+    @if(showAddForm)
+    {
+    <div class="card card-body mb-4">
+        <h5 class="mb-3">
+            {{ editingEmployeeId != null ? 'Update Employee' : 'Add Employee' }}
+        </h5>
+        <form #empForm="ngForm" (ngSubmit)="saveEmployee()">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">First Name</label>
+                    <input type="text" class="form-control" name="firstName" [(ngModel)]="newEmployee.firstName"
+                        #firstName="ngModel" required />
+                    @if(firstName.invalid && (firstName.dirty || firstName.touched))
+                    {
+                    <div class="text-danger small mt-1">First Name is required</div>
+                    }
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Last Name</label>
+                    <input type="text" class="form-control" name="lastName" [(ngModel)]="newEmployee.lastName"
+                        #lastName="ngModel" required />
+                    @if(lastName.invalid && (lastName.dirty || lastName.touched))
+                    {
+                    <div class="text-danger small mt-1">Last Name is required</div>
+                    }
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" name="email" [(ngModel)]="newEmployee.email"
+                        #email="ngModel" required email />
+                    @if(email.invalid && (email.dirty || email.touched))
+                    {
+                    <div class="text-danger small mt-1">Please Enter valid Email Address</div>
+                    }
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Salary</label>
+                    <input type="number" class="form-control" name="salary" [(ngModel)]="newEmployee.salary"
+                        #salary="ngModel" required min="1" />
+                    @if(salary.invalid && (salary.dirty || salary.touched))
+                    {
+                    <div class="text-danger small mt-1">Salary is required and must be greater than 0</div>
+                    }
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Age</label>
+                    <input type="number" class="form-control" name="age" [(ngModel)]="newEmployee.age" #age="ngModel"
+                        required min="1" />
+                    @if(age.invalid && (age.dirty || age.touched))
+                    {
+                    <div class="text-danger small mt-1">Age is required and must be greater than 0</div>
+                    }
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Date Of Birth</label>
+                    <input type="date" class="form-control" name="dateOfBirth" [(ngModel)]="newEmployee.dateOfBirth"
+                        #dateOfBirth="ngModel" required />
+                    @if(dateOfBirth.invalid && (dateOfBirth.dirty || dateOfBirth.touched))
+                    {
+                    <div class="text-danger small mt-1">Date Of Birth is required</div>
+                    }
+                </div>
+
+                <div class="mt-3">
+                    <button type="submit" class="btn btn-success" [disabled]="empForm.invalid">
+                        {{ editingEmployeeId != null ? 'Update Employee' : 'Save Employee' }}
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+    } @else{
+    <div class="table-responsive container mt-4">
+        <table class="table table-bordered table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Email</th>
+                    <th>Salary</th>
+                    <th>Date Of Birth</th>
+                    <th>Age</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for(emp of employees(); track emp.id)
+                {
+                <tr>
+                    <td>{{ emp.firstName }}</td>
+                    <td>{{ emp.lastName }}</td>
+                    <td>{{ emp.email }}</td>
+                    <td>{{ emp.salary }}</td>
+                    <td>{{ emp.dateOfBirth }}</td>
+                    <td>{{ emp.age }}</td>
+                    <td>
+                        <button class="btn btn-info btn-sm me-2 text-dark" (click)="startEdit(emp)">Update</button>
+                        <button class="btn btn-success btn-sm me-2" (click)="viewEmployee(emp)">View</button>
+                        <button class="btn btn-danger btn-sm" (click)="deleteEmployee(emp.id)">Delete</button>
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+        @if(selectedEmployee)
+        {
+        <div class="card card-body mb-4 border-success">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="mb-0">Employee Details</h5>
+                <button type="button" class="btn btn-close" (click)="closeView()"></button>
+            </div>
+            <div class="row g-2">
+                <div class="col-md-6"><strong>ID : </strong>{{ selectedEmployee.id }}</div>
+                <div class="col-md-6"><strong>First Name : </strong>{{ selectedEmployee.firstName }}</div>
+                <div class="col-md-6"><strong>Last Name : </strong>{{ selectedEmployee.lastName }}</div>
+                <div class="col-md-6"><strong>Email : </strong>{{ selectedEmployee.email }}</div>
+                <div class="col-md-6"><strong>Salary : </strong>{{ selectedEmployee.salary }}</div>
+                <div class="col-md-6"><strong>Date Of Birth : </strong>{{ selectedEmployee.dateOfBirth }}</div>
+                <div class="col-md-6"><strong>Age : </strong>{{ selectedEmployee.age }}</div>
+            </div>
+            <div class="mt-3">
+                <button class="bt btn-secondary bt-sm" (click)="closeView()">Close</button>
+            </div>
+        </div>
+        }
+    </div>
+    }
+</div>
