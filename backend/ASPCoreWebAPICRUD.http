@@ -1,0 +1,6 @@
+@ASPCoreWebAPICRUD_HostAddress = http://localhost:5011
+
+GET {{ASPCoreWebAPICRUD_HostAddress}}/api/EmployeeAPIController/
+Accept: application/json
+
+###
