@@ -18,7 +18,7 @@ export interface Employee {
 
 export class Employeeservice {
     private http = inject(HttpClient);
-    private apiUrl = 'https://localhost:44357/api/EmployeeAPI';
+    private apiUrl = 'http://localhost:8081/api/EmployeeAPI';
     getEmployee(): Observable<Employee[]> {
         return this.http.get<Employee[]>(this.apiUrl);
     }
