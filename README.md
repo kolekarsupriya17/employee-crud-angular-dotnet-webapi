@@ -1,59 +1,50 @@
-# AngularCRUDwithWebAPI
+﻿# Angular CRUD with ASP.NET Core Web API
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Full-stack Employee Management CRUD web application built as a single monorepo using **Angular** for the frontend and **ASP.NET Core Web API** with **SQL Server** for the backend.
 
-## Development server
+## Project Structure
 
-To start a local development server, run:
+- BackendAPI/ - ASP.NET Core Web API source code (.NET)
+  - Controllers/ - EmployeeAPIController.cs
+  - Models/ - EmployeesDetail.cs, EmployeeManagementContext.cs
+  - Properties/ - launchSettings.json
+  - appsettings.json, appsettings.Development.json, ASPCoreWebAPICRUD.csproj, ASPCoreWebAPICRUD.http, Program.cs
+- src/ - Angular frontend source code (src/app/services/employeeservice.ts and UI components)
+- Root config files - angular.json, package.json, README.md
 
-```bash
+Note: Build folders (bin/, obj/, dist/), node_modules/, and PublishProfiles/ are excluded from the repository to keep it clean.
+
+## Tech Stack
+
+- **Frontend:** Angular, TypeScript, HTML5, CSS3
+- **Backend:** ASP.NET Core Web API, C#, Entity Framework Core
+- **Database:** SQL Server
+- **Local Hosting:** IIS (Backend on port 8081, Frontend on port 8082)
+
+## Setup Guide
+
+### Backend (.NET Web API)
+
+1. Open the source files in BackendAPI/ using Visual Studio or .NET SDK.
+2. Configure the SQL Server connection string in appsettings.json and appsettings.Development.json.
+3. Enable CORS in Program.cs if accessing from another local port/origin.
+4. Run or host the API on IIS port 8081 (for example: http://localhost:8081/api/EmployeeAPI).
+
+### Frontend (Angular)
+
+1. Install dependencies from the repository root:
+
+npm install
+
+2. Verify the API URL in src/app/services/employeeservice.ts (http://localhost:8081/api/EmployeeAPI).
+3. Start the dev server or build for IIS port 8082:
+
 ng serve
-```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
 ng build
-```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Features
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- View employee records
+- Create, update, and delete employee records via REST API
+- Unified monorepo containing both Angular frontend and ASP.NET Core Web API backend
